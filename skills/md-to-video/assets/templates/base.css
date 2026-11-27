@@ -1,0 +1,62 @@
+/* Slide layouts. Everything visual comes from the theme variables (themes/*.css),
+   so a new look = a new theme file, never a layout change. Canvas: 1920x1080. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Urbanist:wght@600;700;800&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; }
+body { font-family: var(--font-body); color: var(--text); background: var(--bg); }
+
+.slide { position: relative; width: 1920px; height: 1080px; padding: 110px 140px; overflow: hidden;
+  background: var(--bg); }
+
+/* decorative glow blobs (theme controls colors) */
+.glow { position: absolute; border-radius: 50%; filter: blur(110px); opacity: var(--glow-opacity); pointer-events: none; }
+.glow.a { width: 760px; height: 760px; right: -200px; top: -240px; background: var(--glow-a); }
+.glow.b { width: 640px; height: 640px; left: -220px; bottom: -280px; background: var(--glow-b); }
+.grid-dots { position: absolute; inset: 0; opacity: var(--dots-opacity);
+  background-image: radial-gradient(var(--dots) 2px, transparent 2px); background-size: 48px 48px;
+  mask-image: linear-gradient(120deg, transparent 35%, #000 100%);
+  -webkit-mask-image: linear-gradient(120deg, transparent 35%, #000 100%); }
+
+.brand { position: absolute; left: 140px; top: 70px; display: flex; align-items: center; gap: 14px;
+  font: 700 30px var(--font-heading); color: var(--title); letter-spacing: -0.3px; }
+.brand .mark { width: 38px; height: 38px; border-radius: 11px; background: var(--gradient); }
+.footer { position: absolute; left: 140px; right: 140px; bottom: 56px; display: flex;
+  justify-content: space-between; align-items: center; font: 500 24px var(--font-body); color: var(--muted); }
+.footer .bar { flex: 1; height: 4px; margin: 0 28px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.footer .bar i { display: block; height: 100%; width: var(--progress, 20%); background: var(--gradient); border-radius: 4px; }
+
+.eyebrow { display: inline-flex; align-items: center; gap: 12px; font: 600 26px var(--font-body);
+  letter-spacing: 3px; text-transform: uppercase; color: var(--accent); }
+.eyebrow::before { content: ""; width: 46px; height: 4px; border-radius: 4px; background: var(--gradient); }
+h1, h2 { font-family: var(--font-heading); color: var(--title); letter-spacing: -1.5px; }
+.grad-text { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ---------- layout: title ---------- */
+.l-title { display: flex; flex-direction: column; justify-content: center; }
+.l-title h1 { font-size: 132px; line-height: 1.04; font-weight: 800; margin: 34px 0 40px; max-width: 1350px; }
+.l-title .sub { font: 400 40px/1.45 var(--font-body); color: var(--muted); max-width: 1000px; }
+.l-title .chips { display: flex; gap: 16px; margin-top: 56px; }
+.chip { padding: 14px 28px; border-radius: 999px; font: 600 26px var(--font-body);
+  background: var(--card); border: 2px solid var(--line); color: var(--text); }
+
+/* ---------- layout: bullets (numbered cards) ---------- */
+.l-bullets { padding-top: 190px; }
+.l-bullets h2 { font-size: 84px; line-height: 1.08; font-weight: 800; margin: 26px 0 64px; max-width: 1500px; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px 32px; }
+.card { display: flex; gap: 28px; align-items: flex-start; padding: 36px 40px; border-radius: 28px;
+  background: var(--card); border: 2px solid var(--line); box-shadow: var(--shadow); }
+.card .n { flex: none; width: 68px; height: 68px; border-radius: 20px; display: grid; place-items: center;
+  font: 800 34px var(--font-heading); color: #fff; background: var(--gradient); }
+.card p { font: 500 36px/1.38 var(--font-body); color: var(--text); padding-top: 4px; }
+
+/* ---------- layout: stat (big number) ---------- */
+.l-stat { display: grid; grid-template-columns: 1.05fr 1fr; gap: 90px; align-items: center; padding-top: 140px; }
+.l-stat h2 { font-size: 76px; line-height: 1.1; font-weight: 800; margin: 26px 0 34px; }
+.l-stat .lead { font: 400 36px/1.5 var(--font-body); color: var(--muted); }
+.stat-card { position: relative; padding: 70px 64px; border-radius: 44px; background: var(--card);
+  border: 2px solid var(--line); box-shadow: var(--shadow); overflow: hidden; }
+.stat-card::before { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 10px; background: var(--gradient); }
+.stat-card .num { font: 800 250px/1 var(--font-heading); letter-spacing: -8px; }
+.stat-card .unit { font: 700 54px var(--font-heading); color: var(--title); margin-top: 6px; }
+.stat-card .note { font: 400 30px/1.45 var(--font-body); color: var(--muted); margin-top: 26px; }

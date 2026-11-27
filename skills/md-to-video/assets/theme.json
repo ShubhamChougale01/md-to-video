@@ -1,0 +1,19 @@
+{
+  "name": "coditas-dark",
+  "style": "brand",
+  "width": 1920,
+  "height": 1080,
+  "background": "#14081F",
+  "title_color": "#FFFFFF",
+  "text_color": "#F3EBFA",
+  "accent_color": "#9900E6",
+  "accent2_color": "#11CAE6",
+  "card_fill": "#241338",
+  "card_border": "#3F2760",
+  "track_color": "#2E1B47",
+  "label": "",
+  "logo": "logo_lite.png",
+  "icons": true,
+  "font_title": "arialbd.ttf",
+  "font_body": "arial.ttf"
+}

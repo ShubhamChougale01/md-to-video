@@ -1,0 +1,10 @@
+/* Neutral dark theme (no brand): proves a theme is only variables. */
+:root {
+  --bg: #0B1020; --card: #131A33; --line: #232C4D;
+  --title: #F5F7FF; --text: #E4E8FA; --muted: #9AA4C7; --accent: #6EE7B7;
+  --gradient: linear-gradient(135deg, #6EE7B7, #3B82F6);
+  --shadow: 0 18px 50px rgba(0, 0, 0, .35);
+  --glow-a: #3B82F6; --glow-b: #6EE7B7; --glow-opacity: .28;
+  --dots: #6EE7B7; --dots-opacity: .2;
+  --font-heading: 'Urbanist', 'Segoe UI', sans-serif; --font-body: 'Inter', 'Segoe UI', sans-serif;
+}
